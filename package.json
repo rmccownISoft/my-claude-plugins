@@ -10,6 +10,7 @@
     "typecheck": "tsc --build",
     "format": "prettier --write .",
     "check": "node scripts/check-skill-descriptions.mjs",
+    "test": "node --test",
     "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
