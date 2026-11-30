@@ -1,6 +1,6 @@
 {
     "name": "vault",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "My one place to track everything: add tasks, ideas, learning notes, summaries, and handoffs to my Obsidian vault and kanban board (ISoft, Makeshift, Tool Library, personal, AI) from any project, on any machine.",
     "author": {
         "name": "Robert McCown",
