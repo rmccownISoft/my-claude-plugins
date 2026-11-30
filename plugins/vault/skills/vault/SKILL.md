@@ -22,7 +22,8 @@ Read `<vault>/README.md` before every write. It owns the file layout, card forma
 | The user says… | Kind | What you do |
 | --- | --- | --- |
 | A task, todo, "I should learn X", "investigate X", or anything vague | Inbox | Append one plain line `- <text>` to `Inbox.md`. No tag. |
-| "…put it on the board", or names a column/bucket ("add to Now as ISoft") | Card | Add a card to `Board.md` per the README conventions, in the column they named (default: top of `## Later`) |
+| "…put it on the board", or names a column/bucket ("add to Now as ISoft") | Card | Add a card to `Board.md` in the README's card format (`<Name>: <what done looks like> → <links> #bucket`), in the column they named (default: top of `## Later`) |
+| "My ___ card", "open/resume my ___" | Find a card | Match against card names (the text before the colon). If more than one could match, show the candidates and ask |
 | "Vault: <topic> — <context>", "vault this", "remember this for my vault" | Learning doc | Write `learning/<kebab-case-topic>.md` from `learning/Template.md`; add a row at the top of the table in `learning/Index.md` |
 | "Summarize this article/video <link> into my vault" | Learning doc | Same as above. Put the source link in the header block; "Context" = why it was worth saving |
 | "Write a handoff to my vault" | Handoff | See section 4 |
@@ -34,8 +35,9 @@ When unsure between Inbox and Card, use Inbox: triage sorts it later.
 
 Every handoff gets a board card that links to it.
 
-- **ISoft work** (the current repo belongs to ISoft, or the work is `#ISoft`): write the handoff in the current repo, `docs/handoff-<kebab-topic>.md`. Do not commit it; tell the user it needs committing and pushing so the other machine can see it. Add a card `- [ ] Resume: <topic> → [handoff](<GitHub URL on the current branch>) #ISoft` (plus `#ai` if it is AI work).
-- **Everything else**: write `handoffs/<YYYY-MM-DD> <Title>.md` in the vault and add a card linking it with `[[<YYYY-MM-DD> <Title>]]`.
+- **ISoft work** (the current repo belongs to ISoft, or the work is `#ISoft`): write the handoff in the current repo, `docs/handoff-<kebab-topic>.md`. Do not commit it; tell the user it needs committing and pushing so the other machine can see it. Add a card `- [ ] <Name>: resume <what's left> → [handoff](<GitHub URL on the current branch>) #ISoft` (plus `#ai` if it is AI work).
+- **Everything else**: write `handoffs/<YYYY-MM-DD> <Title>.md` in the vault and add a card `- [ ] <Name>: resume <what's left> → [[<YYYY-MM-DD> <Title>]] #bucket`.
+- `<Name>` follows the README's card format: 2–4 words, the name the user would say out loud.
 - If a card for that work already exists, append the link to it instead of adding a new card.
 
 A handoff separates: decided, built, proposed but declined, not verified, left to do, and what Claude did on its own initiative. Lead with a status table.

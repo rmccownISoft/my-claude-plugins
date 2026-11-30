@@ -16,3 +16,14 @@ jobs:
           node-version: 20
       # Dependency-free checker — no install step needed.
       - run: node scripts/check-skill-descriptions.mjs
+
+  script-tests:
+    name: Skill script tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Runs every *.test.mjs (node_modules excluded). Tests use Node built-ins only — no install.
+      - run: node --test
