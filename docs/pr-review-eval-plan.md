@@ -187,6 +187,10 @@ the shared context block. Reviewers read the file instead of each running `git d
 
 **Expect:** a small drop in reviewer tool calls and in their second-call size.
 
+**Related:** a script could also number every line and drop lockfiles when writing this file. That targets line-number
+drift as well as cost. See ideas 2 and 3 in `docs/pr-agent-ideas-handoff.md` before choosing whether to fold them in
+here or run them as a separate round.
+
 ### Round 4: Script assembly
 
 **Change:** each reviewer writes its section to `<tempdir>/<reviewer>.md`. A bundled `.mjs` script joins the sections
